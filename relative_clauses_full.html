@@ -1,0 +1,368 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{padding:1rem 0;font-family:var(--font-sans)}
+.tbar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.2rem}
+.tb{padding:6px 13px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;font-size:12px;font-weight:500;transition:all .15s}
+.tb.on{background:#E6F1FB;color:#0C447C;border-color:#85B7EB}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.15rem;margin-bottom:.85rem}
+.card h3{font-size:15px;font-weight:500;margin-bottom:.8rem;color:var(--color-text-primary)}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--color-background-secondary);color:var(--color-text-secondary);font-weight:500;padding:6px 8px;border:0.5px solid var(--color-border-tertiary);text-align:center}
+.tbl td{padding:7px 8px;border:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);vertical-align:top;line-height:1.55}
+.tbl td.c{text-align:center}.tbl tr:nth-child(even) td{background:var(--color-background-secondary)}
+.chip{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:20px;margin:2px 3px}
+.cp-b{background:#0C447C;color:#E6F1FB}.cp-t{background:#085041;color:#E1F5EE}.cp-p{background:#3C3489;color:#EEEDFE}.cp-a{background:#633806;color:#FAEEDA}.cp-r{background:#791F1F;color:#FCEBEB}
+.note{background:#FAEEDA;border:0.5px solid #FAC775;border-radius:var(--border-radius-md);padding:.7rem .9rem;font-size:13px;color:#633806;margin:.6rem 0;line-height:1.7}
+.tip{background:#E1F5EE;border:0.5px solid #5DCAA5;border-radius:var(--border-radius-md);padding:.7rem .9rem;font-size:13px;color:#085041;margin:.6rem 0;line-height:1.7}
+.warn{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-md);padding:.7rem .9rem;font-size:13px;color:#791F1F;margin:.6rem 0;line-height:1.7}
+.ex{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:.55rem .85rem;font-size:13px;font-style:italic;color:var(--color-text-secondary);margin:.4rem 0;line-height:1.65}
+.ex b{font-style:normal;font-weight:500;color:var(--color-text-primary)}
+.hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:.85rem}
+.hbox{border-radius:var(--border-radius-lg);padding:1rem 1.1rem}
+.hb-who{background:#E6F1FB;border:2px solid #378ADD}
+.hb-whom{background:#EEEDFE;border:2px solid #7F77DD}
+.hb-whose{background:#E1F5EE;border:2px solid #1D9E75}
+.hb-wh{background:#FAEEDA;border:2px solid #EF9F27}
+.hbox .htag{font-size:22px;font-weight:500;margin-bottom:4px}
+.hb-who .htag{color:#0C447C}.hb-whom .htag{color:#3C3489}.hb-whose .htag{color:#085041}.hb-wh .htag{color:#633806}
+.hbox .hrule{font-size:12px;font-weight:500;margin-bottom:6px}
+.hb-who .hrule{color:#185FA5}.hb-whom .hrule{color:#534AB7}.hb-whose .hrule{color:#0F6E56}.hb-wh .hrule{color:#854F0B}
+.hbox .hex{font-size:12px;font-style:italic;line-height:1.7}
+.hb-who .hex{color:#0C447C}.hb-whom .hex{color:#3C3489}.hb-whose .hex{color:#085041}.hb-wh .hex{color:#633806}
+.meotip{background:var(--color-background-primary);border:2px solid #E24B4A;border-radius:var(--border-radius-lg);padding:1rem 1.15rem;margin-bottom:.85rem}
+.meotip .mt{font-size:13px;font-weight:500;color:#791F1F;margin-bottom:.65rem}
+.meogrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meobox{border-radius:var(--border-radius-md);padding:.75rem;background:var(--color-background-secondary)}
+.meobox .mq{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.meobox .ma{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.meobox .mok{color:#27500A;font-weight:500}.meobox .mno{color:#791F1F;text-decoration:line-through}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:var(--border-radius-md);font-weight:500}
+.bd-b{background:#E6F1FB;color:#0C447C}.bd-p{background:#EEEDFE;color:#3C3489}.bd-t{background:#E1F5EE;color:#085041}.bd-a{background:#FAEEDA;color:#633806}.bd-g{background:#F1EFE8;color:#444441}.bd-r{background:#FCEBEB;color:#791F1F}
+.sbar{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:.8rem 1.1rem;margin-bottom:.85rem;display:flex;align-items:center;gap:10px}
+.snum{font-size:20px;font-weight:500;color:var(--color-text-primary)}.slbl{font-size:13px;color:var(--color-text-secondary)}
+.rbtn{margin-left:auto;padding:5px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);cursor:pointer;font-size:12px;color:var(--color-text-secondary)}
+.rbtn:hover{background:var(--color-background-secondary)}
+.qc{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.1rem;margin-bottom:.7rem}
+.qm{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap}
+.qn{font-size:11px;color:var(--color-text-tertiary);font-weight:500}
+.qt{font-size:14px;color:var(--color-text-primary);margin-bottom:.8rem;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:5px}
+.opt{padding:7px 11px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);font-size:13px;cursor:pointer;transition:all .15s;background:var(--color-background-primary);color:var(--color-text-primary);text-align:left;line-height:1.5}
+.opt:hover:not(.lk){background:var(--color-background-secondary)}
+.opt.ok{background:#EAF3DE;border-color:#97C459;color:#27500A}
+.opt.no{background:#FCEBEB;border-color:#F09595;color:#791F1F}
+.opt.lk{cursor:default}
+.xp{margin-top:.6rem;padding:.65rem;background:var(--color-background-secondary);border-radius:var(--border-radius-md);font-size:12px;color:var(--color-text-secondary);line-height:1.6;display:none}
+.xp.sh{display:block}.xp b{font-weight:500;color:var(--color-text-primary)}
+.res{border-radius:var(--border-radius-lg);padding:1rem 1.2rem;margin-top:.85rem;display:none;text-align:center}
+.res.sh{display:block}
+.res.pass{background:#EAF3DE;border:0.5px solid #97C459}.res.near{background:#FAEEDA;border:0.5px solid #FAC775}.res.fail{background:#FCEBEB;border:0.5px solid #F09595}
+.res-sc{font-size:24px;font-weight:500;margin-bottom:4px}
+.res.pass .res-sc{color:#27500A}.res.near .res-sc{color:#633806}.res.fail .res-sc{color:#791F1F}
+.res-msg{font-size:13px}.res.pass .res-msg{color:#3B6D11}.res.near .res-msg{color:#854F0B}.res.fail .res-msg{color:#A32D2D}
+</style>
+
+<div class="w">
+<div class="tbar">
+  <button class="tb on" onclick="sw('th')">Lý thuyết</button>
+  <button class="tb" onclick="sw('qt')">Rà soát lý thuyết</button>
+  <button class="tb" onclick="sw('d1')">Điền who/whom/whose</button>
+  <button class="tb" onclick="sw('d2')">Điền which/where/when</button>
+  <button class="tb" onclick="sw('d3')">Viết lại câu</button>
+  <button class="tb" onclick="sw('dm')">Thi thử tổng hợp</button>
+</div>
+
+<div id="th" class="sec on">
+
+<div class="hero">
+  <div class="hbox hb-who">
+    <div class="htag">who</div>
+    <div class="hrule">Người — làm CHỦ NGỮ trong mệnh đề</div>
+    <div class="hex">
+      The man <b>who</b> lives next door is kind.<br>
+      <i>Người đàn ông sống cạnh nhà rất tốt bụng.</i><br><br>
+      Mẹo: Thay <b>who</b> = he/she/they vào vẫn đúng ngữ pháp
+    </div>
+  </div>
+  <div class="hbox hb-whom">
+    <div class="htag">whom</div>
+    <div class="hrule">Người — làm TÂN NGỮ trong mệnh đề</div>
+    <div class="hex">
+      The man <b>whom</b> I met was kind.<br>
+      <i>Người đàn ông mà tôi gặp rất tốt bụng.</i><br><br>
+      Mẹo: Thay <b>whom</b> = him/her/them vào vẫn đúng ngữ pháp
+    </div>
+  </div>
+  <div class="hbox hb-whose">
+    <div class="htag">whose</div>
+    <div class="hrule">Người/vật — thể hiện SỞ HỮU (= his/her/its)</div>
+    <div class="hex">
+      The band <b>whose</b> music is amazing won.<br>
+      <i>Ban nhạc có âm nhạc tuyệt vời đã thắng.</i><br><br>
+      Mẹo: Thay <b>whose + N</b> = his/her/their/its + N
+    </div>
+  </div>
+  <div class="hbox hb-wh">
+    <div class="htag">which / where / when</div>
+    <div class="hrule">which = vật &nbsp;|&nbsp; where = nơi chốn &nbsp;|&nbsp; when = thời gian</div>
+    <div class="hex">
+      The book <b>which</b> I read was great.<br>
+      The city <b>where</b> I grew up is Hanoi.<br>
+      The day <b>when</b> we met was rainy.<br><br>
+      Mẹo: <b>which</b> → thay bằng it/them &nbsp;|&nbsp; <b>where</b> → thay bằng there
+    </div>
+  </div>
+</div>
+
+<div class="meotip">
+  <div class="mt">3 mẹo vàng phân biệt who / whom / whose</div>
+  <div class="meogrid">
+    <div class="meobox">
+      <div class="mq">Mẹo 1 — who vs whom</div>
+      <div class="ma">Thay thế bằng đại từ nhân xưng:<br>
+        Nếu thay được <b>he/she/they</b> → dùng <span class="mok">who</span><br>
+        Nếu thay được <b>him/her/them</b> → dùng <span class="mok">whom</span><br><br>
+        "I met <u>him</u> yesterday" → <span class="mok">whom</span> I met<br>
+        "<u>He</u> lives here" → <span class="mok">who</span> lives here
+      </div>
+    </div>
+    <div class="meobox">
+      <div class="mq">Mẹo 2 — nhận diện whose</div>
+      <div class="ma">Nhìn vào câu gốc: nếu có từ sở hữu <b>his / her / its / their</b> đứng trước danh từ → dùng <span class="mok">whose</span><br><br>
+        "The band — <u>its</u> music is amazing" → <span class="mok">whose music</span><br>
+        "The man — <u>his</u> bicycle" → <span class="mok">whose bicycle</span>
+      </div>
+    </div>
+    <div class="meobox">
+      <div class="mq">Mẹo 3 — which vs where</div>
+      <div class="ma">
+        <b>where</b> = tại đó (there) → thay thế được cụm "in/at/on + nơi chốn"<br>
+        <b>which</b> = vật thể, ý tưởng (không phải nơi chốn)<br><br>
+        "I visited the city — <u>there</u> I ate pho" → <span class="mok">where</span><br>
+        "The book — <u>it</u> was helpful" → <span class="mok">which</span>
+      </div>
+    </div>
+    <div class="meobox">
+      <div class="mq">Mẹo 4 — mệnh đề không hạn định</div>
+      <div class="ma">Mệnh đề có dấu <b>phẩy (,)</b> → KHÔNG dùng <span class="mno">that</span><br>
+        Dùng <span class="mok">which</span> (vật) hoặc <span class="mok">who</span> (người)<br><br>
+        Planet Earth, <span class="mok">which</span> is the 3rd planet...<br>
+        Sarah, <span class="mok">who</span> is a photographer...
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Bảng tổng hợp đại từ/trạng từ quan hệ</h3>
+  <div style="overflow-x:auto">
+  <table class="tbl">
+    <tr><th>Từ</th><th>Dùng cho</th><th>Chức năng trong mệnh đề</th><th>Ví dụ</th></tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#0C447C">who</span></td>
+      <td class="c">Người</td>
+      <td>Chủ ngữ (= he/she/they)</td>
+      <td>The girl <b>who</b> sings is my friend. <span style="font-size:11px;color:var(--color-text-secondary)"><br>= She sings → who</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#3C3489">whom</span></td>
+      <td class="c">Người</td>
+      <td>Tân ngữ (= him/her/them)</td>
+      <td>The man <b>whom</b> I called is here. <span style="font-size:11px;color:var(--color-text-secondary)"><br>= I called him → whom</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#085041">whose</span></td>
+      <td class="c">Người / Vật</td>
+      <td>Sở hữu + N (= his/her/its/their + N)</td>
+      <td>The boy <b>whose</b> bag is red is Tom. <span style="font-size:11px;color:var(--color-text-secondary)"><br>= his bag → whose bag</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#633806">which</span></td>
+      <td class="c">Vật / Ý tưởng</td>
+      <td>Chủ ngữ hoặc tân ngữ</td>
+      <td>The book <b>which</b> I read was good. <span style="font-size:11px;color:var(--color-text-secondary)"><br>= it → which</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#633806">that</span></td>
+      <td class="c">Người / Vật</td>
+      <td>Chủ ngữ hoặc tân ngữ — KHÔNG dùng sau dấu phẩy</td>
+      <td>The song <b>that</b> I like is popular. <span style="font-size:11px;color:var(--color-text-secondary)"><br>≠ dùng sau dấu phẩy!</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#854F0B">where</span></td>
+      <td class="c">Nơi chốn</td>
+      <td>Trạng từ nơi chốn (= in/at which)</td>
+      <td>The city <b>where</b> I live is Hanoi. <span style="font-size:11px;color:var(--color-text-secondary)"><br>= I live there → where</span></td>
+    </tr>
+    <tr>
+      <td class="c"><span style="font-size:15px;font-weight:500;color:#854F0B">when</span></td>
+      <td class="c">Thời gian</td>
+      <td>Trạng từ thời gian (= at/in/on which)</td>
+      <td>The day <b>when</b> we met was sunny. <span style="font-size:11px;color:var(--color-text-secondary)"><br>= on that day → when</span></td>
+    </tr>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3>Lỗi sai phổ biến cần tránh</h3>
+  <div class="warn"><b>Lỗi 1 — Lặp đại từ:</b> Sau đại từ quan hệ KHÔNG lặp lại đại từ tương ứng<br>
+    ✗ The man whom I talked to <b>him</b> yesterday was very kind.<br>
+    ✓ The man <b>whom</b> I talked to yesterday was very kind.
+  </div>
+  <div class="warn"><b>Lỗi 2 — Dùng 'that' sau dấu phẩy:</b><br>
+    ✗ Planet Earth, <b>that</b> is the third planet...<br>
+    ✓ Planet Earth, <b>which</b> is the third planet...
+  </div>
+  <div class="warn"><b>Lỗi 3 — Nhầm whose và who's:</b><br>
+    <b>whose</b> = của ai (sở hữu) &nbsp;|&nbsp; <b>who's</b> = who is (viết tắt)<br>
+    ✓ The band <b>whose</b> music is amazing... (= its music)
+  </div>
+  <div class="warn"><b>Lỗi 4 — Dùng 'where' thay 'which' cho vật:</b><br>
+    ✗ The book <b>where</b> I read was good.<br>
+    ✓ The book <b>which</b> I read was good. ('which' cho vật, không phải nơi chốn)
+  </div>
+</div>
+
+</div>
+
+<div id="qt" class="sec"></div>
+<div id="d1" class="sec"></div>
+<div id="d2" class="sec"></div>
+<div id="d3" class="sec"></div>
+<div id="dm" class="sec"></div>
+</div>
+
+<script>
+const DATA={
+qt:[
+  {q:"'who' được dùng khi đại từ quan hệ đóng vai trò gì trong mệnh đề?",opts:["Tân ngữ (= him/her)","Chủ ngữ (= he/she/they)","Sở hữu (= his/her/its)","Trạng từ nơi chốn"],ans:1,t:"bd-b",exp:"<b>who</b> = chủ ngữ. Mẹo: thay 'who' bằng he/she/they vào mệnh đề vẫn đúng. VD: The girl <b>who</b> sings = she sings."},
+  {q:"Khi nào dùng 'whom' thay vì 'who'?",opts:["Khi danh từ đứng trước là người","Khi đại từ quan hệ làm tân ngữ (có thể thay bằng him/her)","Khi câu có dấu phẩy","Khi danh từ đứng trước là vật"],ans:1,t:"bd-b",exp:"<b>whom</b> = tân ngữ. Thay bằng him/her/them được → dùng whom. VD: I called <b>him</b> → the man <b>whom</b> I called."},
+  {q:"'whose' được dùng để diễn tả điều gì?",opts:["Nơi chốn","Thời gian","Sở hữu — thay cho his/her/its/their + N","Chủ ngữ của mệnh đề quan hệ"],ans:2,t:"bd-t",exp:"<b>whose</b> = sở hữu. Nhận diện: câu gốc có his/her/its/their đứng trước N → dùng whose. VD: its music → <b>whose</b> music."},
+  {q:"Câu 'The band whose music is amazing won' — 'whose music' thay cho cụm nào trong câu gốc?",opts:["the band's won","its music is amazing","the band which","that music"],ans:1,t:"bd-t",exp:"'whose music' thay cho <b>its music</b> (âm nhạc của ban nhạc đó). whose = sở hữu của danh từ đứng trước (the band)."},
+  {q:"Khi nào KHÔNG được dùng 'that' làm đại từ quan hệ?",opts:["Khi danh từ đứng trước là người","Khi danh từ đứng trước là vật","Khi mệnh đề quan hệ đứng sau dấu phẩy","Khi câu có 'the'"],ans:2,t:"bd-g",exp:"Sau dấu phẩy (mệnh đề không hạn định) → KHÔNG dùng 'that'. Phải dùng <b>which</b> (vật) hoặc <b>who</b> (người)."},
+  {q:"'where' trong mệnh đề quan hệ thay thế cho điều gì?",opts:["a thing / an object","a person","at/in/on that place (nơi chốn)","at that time (thời gian)"],ans:2,t:"bd-a",exp:"<b>where</b> = trạng từ nơi chốn = in/at/on which. VD: The city where I live = the city in which I live. Thay 'where' = there."},
+  {q:"Câu nào SAI?",opts:["The man who lives next door is kind.","Planet Earth, which is the third planet, is unique.","The man whom I talked to him was nice.","The city where I grew up is Hanoi."],ans:2,t:"bd-r",exp:"Câu C sai vì lặp đại từ: 'whom' đã thay cho 'him', không được viết thêm 'him'. Đúng: The man <b>whom</b> I talked to was nice."},
+  {q:"'The song Auld Lang Syne, _____ was written by Robert Burns' — điền từ đúng:",opts:["that","who","whom","which"],ans:3,t:"bd-g",exp:"Mệnh đề có dấu phẩy → không dùng 'that'. 'The song' là vật → dùng <b>which</b>."},
+  {q:"'Have you ever met anyone _____ can speak five languages?' — điền từ đúng:",opts:["where","who","when","whom"],ans:1,t:"bd-b",exp:"'anyone' = người. 'can speak' cần chủ ngữ → <b>who</b>. Thay = he/she/they can speak → đúng."},
+  {q:"'The old man _____ bicycle I borrowed is working here.' — điền từ đúng:",opts:["who","whom","whose","which"],ans:2,t:"bd-t",exp:"Câu gốc: 'I borrowed <b>his</b> bicycle' → his bicycle = <b>whose bicycle</b>. Nhận diện: có đại từ sở hữu his/her/its trước N → dùng whose."},
+  {q:"'On my next vacation, I will visit Hoi An, _____ we can enjoy local food.' — điền từ đúng:",opts:["where","which","that","when"],ans:0,t:"bd-a",exp:"'Hoi An' là nơi chốn. Mệnh đề có dấu phẩy → không dùng 'that'. 'we can enjoy local food <b>there</b>' → dùng <b>where</b>."},
+  {q:"'Today, 20% of people live in areas _____ there isn't sufficient fresh water.' — điền từ đúng:",opts:["that","where","when","whose"],ans:1,t:"bd-a",exp:"'areas' = nơi chốn. 'there isn't sufficient fresh water <b>there</b>' → dùng <b>where</b>."},
+  {q:"'In Japan, it is traditional to give red carnations, _____ are a symbol of love.' — điền từ đúng:",opts:["who","that","which","when"],ans:2,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'red carnations' = vật → dùng <b>which</b>."},
+  {q:"Câu 'The man is a famous musician. We met him at the party.' — kết hợp đúng là:",opts:["The man whose we met at the party is a famous musician.","The man whom we met him at the party is a famous musician.","The man which we met at the party is a famous musician.","The man whom we met at the party is a famous musician."],ans:3,t:"bd-b",exp:"'We met <b>him</b>' → him = tân ngữ → dùng <b>whom</b>. KHÔNG lặp 'him' sau 'whom'. → The man <b>whom</b> we met at the party."},
+],
+d1:[
+  {q:"The song Auld Lang Syne, _____ was written by Robert Burns, is often sung at New Year.",opts:["that","who","whom","which"],ans:3,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'The song' là vật → <b>which</b>. 'which was written' = it was written → which làm chủ ngữ."},
+  {q:"Have you ever met anyone _____ can speak five languages?",opts:["where","who","when","whom"],ans:1,t:"bd-b",exp:"'anyone' = người. Sau đây cần chủ ngữ ('can speak') → <b>who</b>. Thay: he/she can speak → who."},
+  {q:"Sarah is a photographer; she bought a modern camera yesterday. → Kết hợp đúng:",opts:["Sarah,whose is a photographer, bought a modern camera yesterday.","Sarah who is a photographer bought a modern camera yesterday.","Sarah, who is a photographer, bought a modern camera yesterday.","Sarah, which is a photographer, bought a modern camera yesterday."],ans:2,t:"bd-b",exp:"Sarah là người → <b>who</b>. Mệnh đề không hạn định (bổ sung thêm thông tin về Sarah đã được xác định) → có dấu phẩy 2 bên."},
+  {q:"The man was very kind. I talked to him yesterday. → Kết hợp đúng:",opts:["The man who I talked to him yesterday was very kind.","The man whom I talked to yesterday was very kind.","The man whom I talked to him yesterday was very kind.","The man whose I talked to yesterday was very kind."],ans:1,t:"bd-b",exp:"'I talked to <b>him</b>' → him = tân ngữ → <b>whom</b>. KHÔNG viết thêm 'him' sau 'to'. → The man <b>whom</b> I talked to yesterday."},
+  {q:"The man is a famous musician. We met him at the party last night. → Kết hợp đúng:",opts:["The man whose we met at the party last night is a famous musician.","The man whom we met him at the party last night is a famous musician.","The man which we met at the party last night is a famous musician.","The man whom we met at the party last night is a famous musician."],ans:3,t:"bd-b",exp:"'We met <b>him</b>' → tân ngữ → <b>whom</b>. Không lặp 'him'. → The man <b>whom</b> we met at the party."},
+  {q:"The band _____ music is amazing made all the spectators dance and sing along.",opts:["which","whose","that","whom"],ans:1,t:"bd-t",exp:"Câu gốc: '<b>its</b> music is amazing' → his/her/its trước N → dùng <b>whose</b>. The band <b>whose</b> music is amazing."},
+  {q:"The old man is working in this factory. I borrowed his bicycle yesterday. → Kết hợp đúng:",opts:["The old man whose bicycle I borrowed yesterday is working in this factory.","The old man whom is working in this factory I borrowed his bicycle yesterday.","The old man whom I borrowed his bicycle yesterday is working in this factory.","The old man is working in this factory which I borrowed his bicycle yesterday."],ans:0,t:"bd-t",exp:"'<b>his</b> bicycle' → his trước N → dùng <b>whose bicycle</b>. → The old man <b>whose bicycle</b> I borrowed yesterday."},
+  {q:"It can be an amazing experience for those _____ are willing to settle down in a new place.",opts:["who","whose","which","what"],ans:0,t:"bd-b",exp:"'those' = những người. Sau đây cần chủ ngữ ('are willing') → <b>who</b>."},
+  {q:"Pay is based on the number of people _____ read your articles.",opts:["who","whom","which","whose"],ans:0,t:"bd-b",exp:"'people' = người. Sau đây cần chủ ngữ ('read') → <b>who</b>. Thay: they read → who."},
+  {q:"The writer Norman Cousins, _____ had a serious back pain, wrote that...",opts:["who","whom","which","that"],ans:0,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. Norman Cousins là người → <b>who</b>. 'had a serious back pain' = cần chủ ngữ → who (= he had)."},
+  {q:"The British government says that children _____ sat in smoke-filled cars had health problems.",opts:["which","when","who","where"],ans:2,t:"bd-b",exp:"'children' = người. Sau đây cần chủ ngữ ('sat') → <b>who</b>."},
+  {q:"The UFOs _____ were seen flying over the city were a mystery to everyone.",opts:["what","who","whose","that"],ans:3,t:"bd-g",exp:"'UFOs' = vật. Không có dấu phẩy → có thể dùng 'that'. 'were seen' cần chủ ngữ → <b>that</b>."},
+],
+d2:[
+  {q:"On my next vacation, my family will visit Hoi An, _____ we can enjoy the local food and relax on the beautiful beaches.",opts:["where","which","that","when"],ans:0,t:"bd-a",exp:"'Hoi An' = nơi chốn. Dấu phẩy → không dùng 'that'. 'we can enjoy local food <b>there</b>' → <b>where</b>."},
+  {q:"Planet Earth, _____ is the third planet from the Sun, is known for its diverse ecosystems.",opts:["what","who","whose","which"],ans:3,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Planet Earth' = vật → <b>which</b>. 'which is the third planet' = it is → which làm chủ ngữ."},
+  {q:"Ao Dai, _____ is a traditional Vietnamese dress, can be made from a variety of materials.",opts:["which","that","whom","whose"],ans:0,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Ao Dai' = vật → <b>which</b>."},
+  {q:"He will take us to Hoi An, _____ was a UNESCO world heritage.",opts:["that","which","when","where"],ans:1,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Hoi An' = vật (địa danh) → <b>which</b>. 'which was a UNESCO heritage' = it was."},
+  {q:"Today, nearly 20% of the world's population live in areas _____ there isn't sufficient fresh water.",opts:["that","where","when","whose"],ans:1,t:"bd-a",exp:"'areas' = nơi chốn. 'there isn't sufficient fresh water <b>there</b>' → dùng <b>where</b>."},
+  {q:"Last year, we visited Son Doong Cave, _____ is one of the largest natural caves in the world.",opts:["which","that","where","when"],ans:0,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Son Doong Cave' = vật → <b>which</b>."},
+  {q:"The main dish on the official menu is 'Coronation Quiche', _____ is a type of pastry with egg, spinach, broad beans, and herbs.",opts:["that","which","who","why"],ans:1,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Coronation Quiche' = vật → <b>which</b>."},
+  {q:"In Japan, it is traditional to give mothers red carnations, _____ are a symbol of love and gratitude.",opts:["who","that","which","when"],ans:2,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'red carnations' = vật → <b>which</b>."},
+  {q:"Video games addiction, _____ is also called internet gaming disorder, is a growing problem.",opts:["that","what","which","who"],ans:2,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Video games addiction' = vật/ý tưởng → <b>which</b>."},
+  {q:"Nguyen Phuc Anh fled to the southern coastal tip of Vietnam _____ he met a French priest...",opts:["when","who","where","whom"],ans:2,t:"bd-a",exp:"'southern coastal tip' = nơi chốn. 'he met a French priest <b>there</b>' → <b>where</b>."},
+  {q:"In the days before the race, people walk around the city in costumes _____ are from the earliest days of the race.",opts:["who","what","they","which"],ans:3,t:"bd-g",exp:"'costumes' = vật. Sau đây cần chủ ngữ ('are from') → <b>which</b>. Không dùng 'they' thay cho đại từ quan hệ."},
+  {q:"...or a book _____ gives you interesting information.",opts:["which","whose","what","when"],ans:0,t:"bd-g",exp:"'a book' = vật. Sau đây cần chủ ngữ ('gives') → <b>which</b>."},
+],
+d3:[
+  {q:"The book is very interesting. I bought it last week. → Chọn câu kết hợp đúng:",opts:["The book which I bought it last week is very interesting.","The book which I bought last week is very interesting.","The book is very interesting which I bought last week.","The book that I bought it last week is very interesting."],ans:1,t:"bd-g",exp:"'I bought <b>it</b>' → it = tân ngữ → dùng <b>which</b>. KHÔNG lặp 'it' sau 'which'. Mệnh đề quan hệ đặt ngay sau danh từ bổ nghĩa."},
+  {q:"A man got on the bus. He was carrying a big cat in the box. → Chọn câu kết hợp đúng:",opts:["A man who got on the bus carrying a big cat.","A man, who was carrying a big cat in the box, got on the bus.","A man who was carrying a big cat in the box got on the bus.","A man which was carrying a big cat in the box got on the bus."],ans:1,t:"bd-b",exp:"'A man' đã được xác định rõ (1 người cụ thể đi lên xe) → mệnh đề không hạn định → dùng dấu phẩy và <b>who</b>."},
+  {q:"Astronomy is the study of planets and stars. It is one of the world's oldest sciences. → Chọn câu kết hợp đúng:",opts:["Astronomy which is the study of planets and stars is one of the world's oldest sciences.","Astronomy, what is the study of planets and stars, is one of the world's oldest sciences.","Astronomy, which is the study of planets and stars, is one of the world's oldest sciences.","Astronomy, that is the study of planets and stars, is one of the world's oldest sciences."],ans:2,t:"bd-g",exp:"Dấu phẩy → không dùng 'that'. 'Astronomy' = vật → <b>which</b>. Hai dấu phẩy bao quanh mệnh đề không hạn định."},
+  {q:"This is the brochure. It provides the information you need for your visit to Ho Chi Minh City. → Chọn câu kết hợp đúng:",opts:["This is the brochure which provides the information you need for your visit to Ho Chi Minh City.","This is the brochure that it provides the information you need.","This is the brochure where provides the information you need.","This is the brochure, which provides the information you need for your visit to Ho Chi Minh City."],ans:0,t:"bd-g",exp:"'the brochure' = vật. 'It provides' → it = chủ ngữ → <b>which</b> (hoặc that). Không có dấu phẩy vì đây là mệnh đề hạn định (xác định brochure nào). Không lặp 'it'."},
+  {q:"The man is my neighbour; he has three dogs. → Chọn câu kết hợp đúng:",opts:["The man whose dogs is he my neighbour.","The man who has three dogs is my neighbour.","The man who have three dogs is my neighbour.","The man, that has three dogs is my neighbour."],ans:1,t:"bd-b",exp:"'he has three dogs' → he = chủ ngữ → <b>who</b>. Chia động từ theo chủ ngữ 'the man' (số ít) → <b>who has</b>. Không dùng 'that' trong mệnh đề quan hệ với tên riêng/đại từ nhân xưng."},
+  {q:"They also worry that their kids may make online 'friends' with people _____ they have never met and give out personal information.",opts:["whom","what","whose","which"],ans:0,t:"bd-b",exp:"'people' = người. 'they have never met <b>them</b>' → them = tân ngữ → <b>whom</b>. (Không dùng 'who' vì 'they' đã là chủ ngữ mới trong mệnh đề.)"},
+  {q:"He surveyed parents and found that those _____ regularly apologized to their children reported stronger attachment bonds.",opts:["who","whom","where","which"],ans:0,t:"bd-b",exp:"'those' = những người. 'they regularly apologized' → they = chủ ngữ → <b>who</b>."},
+  {q:"The man _____ I borrowed his bicycle yesterday is working in this factory. → điền đúng:",opts:["who","whom","whose","which"],ans:2,t:"bd-t",exp:"Câu gốc: 'I borrowed <b>his</b> bicycle' → his trước N → sở hữu → <b>whose</b>. The man <b>whose bicycle</b> I borrowed."},
+],
+dm:[]
+};
+
+function buildMix(){
+  const all=[];
+  ['qt','d1','d2','d3'].forEach(k=>{DATA[k].forEach(q=>all.push({...q,_src:k}));});
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+  return all.slice(0,20);
+}
+
+const ST={};
+
+function render(id,qs,withRes){
+  if(!ST[id])ST[id]={a:{},sc:0};
+  const el=document.getElementById(id);
+  let h=`<div class="sbar"><div><div class="snum" id="sc-${id}">0/${qs.length}</div><div class="slbl">câu đúng</div></div><button class="rbtn" onclick="rst('${id}')">Làm lại</button></div>`;
+  const LABELS={bd_b:'who / whom','bd-b':'who / whom','bd-t':'whose','bd-a':'where / when','bd-g':'which / that','bd-r':'Phát hiện lỗi'};
+  qs.forEach((q,i)=>{
+    const bl=q.t||'bd-g';
+    const ll=LABELS[bl]||'Đại từ QH';
+    h+=`<div class="qc"><div class="qm"><span class="qn">Câu ${i+1}</span><span class="badge ${bl}">${ll}</span></div><div class="qt">${q.q}</div><div class="opts">`;
+    q.opts.forEach((o,j)=>{h+=`<button class="opt" id="op-${id}-${i}-${j}" onclick="pick('${id}',${i},${j})">${String.fromCharCode(65+j)}. ${o}</button>`;});
+    h+=`</div><div class="xp" id="ex-${id}-${i}">${q.exp}</div></div>`;
+  });
+  if(withRes) h+=`<div class="res" id="res-${id}"><div class="res-sc" id="rs-${id}"></div><div class="res-msg" id="rm-${id}"></div><button class="rbtn" style="margin-top:10px" onclick="rst('${id}')">Làm lại</button></div>`;
+  el.innerHTML=h; el._qs=qs; el._wr=withRes;
+}
+
+function pick(id,qi,oi){
+  const s=ST[id];
+  if(s.a[qi]!==undefined)return;
+  s.a[qi]=oi;
+  const q=document.getElementById(id)._qs[qi];
+  if(q.ans===oi)s.sc++;
+  document.getElementById(`sc-${id}`).textContent=`${s.sc}/${document.getElementById(id)._qs.length}`;
+  document.querySelectorAll(`[id^="op-${id}-${qi}-"]`).forEach((b,j)=>{
+    b.classList.add('lk');
+    if(j===q.ans)b.classList.add('ok');
+    else if(j===oi)b.classList.add('no');
+  });
+  document.getElementById(`ex-${id}-${qi}`).classList.add('sh');
+  const wr=document.getElementById(id)._wr;
+  const qs=document.getElementById(id)._qs;
+  if(wr && Object.keys(s.a).length===qs.length){
+    const rb=document.getElementById(`res-${id}`);
+    if(!rb)return;
+    const pct=Math.round(s.sc/qs.length*100);
+    document.getElementById(`rs-${id}`).textContent=`${s.sc}/${qs.length} câu đúng (${pct}%)`;
+    let cls='fail',msg='Chưa đạt — cần ôn lại lý thuyết và mẹo phân biệt!';
+    if(pct>=80){cls='pass';msg='Đạt! Nắm tốt mệnh đề quan hệ. Tiếp tục ôn các chuyên đề khác.';}
+    else if(pct>=60){cls='near';msg='Gần đạt. Xem lại mẹo who/whom/whose và luyện thêm.';}
+    rb.className=`res sh ${cls}`;
+    document.getElementById(`rm-${id}`).textContent=msg;
+  }
+}
+
+function rst(id){
+  ST[id]={a:{},sc:0};
+  const map={qt:DATA.qt,d1:DATA.d1,d2:DATA.d2,d3:DATA.d3,dm:buildMix()};
+  render(id,map[id],id==='qt'||id==='dm');
+}
+
+function sw(id){
+  document.querySelectorAll('.tb').forEach((t,i)=>{
+    const ids=['th','qt','d1','d2','d3','dm'];
+    t.classList.toggle('on',ids[i]===id);
+  });
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(id!=='th'&&!document.getElementById(id)._qs){
+    const map={qt:DATA.qt,d1:DATA.d1,d2:DATA.d2,d3:DATA.d3,dm:buildMix()};
+    render(id,map[id],id==='qt'||id==='dm');
+  }
+}
+</script>
